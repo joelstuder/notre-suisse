@@ -303,7 +303,7 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .mtitle small i{font-style:normal;color:#e0a800;font-size:.8em}
 /* ---- bulle d'anecdote ---- */
 .maplibregl-popup.fact{z-index:4}
-.maplibregl-popup.fact .maplibregl-popup-content{background:#fffdf7;color:#1f2a1f;border-radius:14px;padding:12px 30px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:500 14px/1.45 Nunito,sans-serif}
+.maplibregl-popup.fact .maplibregl-popup-content{text-align:left;background:#fffdf7;color:#1f2a1f;border-radius:14px;padding:12px 30px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:500 14px/1.45 Nunito,sans-serif}
 .maplibregl-popup.fact .maplibregl-popup-tip{border-top-color:#fffdf7;border-bottom-color:#fffdf7}
 .maplibregl-popup.fact h4{margin:0 0 4px;font:800 17px/1.15 "Baloo 2",sans-serif;color:#d52b1e}
 .maplibregl-popup.fact p{margin:0}
@@ -1008,8 +1008,8 @@ function applySnow(){if(!map||!map.getLayer('snow'))return;const line=3000-snowD
    et rien ne se pose à moins de 1,2 km d'un lieu du calendrier (pas de doublon ni de chevauchement avec les 24 icônes) */
 function titlePos(){if(!map)return;const T=$('mtitle'),z=map.getZoom();
   let o=Math.max(0,Math.min(1,1-(z-(HOME.zoom+.35))/.5));
-  const top=document.querySelector('.head').getBoundingClientRect().bottom+10,p=map.project([8.45,47.81]),h=T.offsetHeight||110,avail=p.y-12-top,sc=Math.max(.5,Math.min(1,avail/h));
-  if(avail<h*.5)o=0;T.style.opacity=o.toFixed(3);if(o>0)T.style.transform='translate(-50%,'+Math.round(Math.max(top,p.y-12-h*sc))+'px) scale('+sc.toFixed(3)+')'}
+  const top=document.querySelector('.head').getBoundingClientRect().bottom+10,p=map.project([8.45,47.81]),h=T.offsetHeight||110,avail=p.y-24-top,sc=Math.max(.5,Math.min(1,avail/h));
+  if(avail<h*.5)o=0;T.style.opacity=o.toFixed(3);if(o>0)T.style.transform='translate(-50%,'+Math.round(Math.max(top,p.y-24-h*sc))+'px) scale('+sc.toFixed(3)+')'}
 /* ---------- final du 24 : le trait de notre itinéraire relie les 24 lieux, puis feu d'artifice sur Montreux ---------- */
 function itinCoords(){const P=DAYS.map(x=>[x.lon,x.lat]),out=[];
   for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],sg=i%2?1:-1,c=[(a[0]+b[0])/2-dy*.2*sg,(a[1]+b[1])/2+dx*.2*sg];
@@ -1017,18 +1017,18 @@ function itinCoords(){const P=DAYS.map(x=>[x.lon,x.lat]),out=[];
   out.push(P[P.length-1]);return out}
 function itinLayer(){if(map.getSource('itin'))return;map.addSource('itin',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   const before=map.getLayer('decor1')?'decor1':undefined,lay={'line-cap':'round','line-join':'round'};
-  map.addLayer({id:'itin-glow',type:'line',source:'itin',layout:lay,paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],6,6,12,10],'line-opacity':.8,'line-blur':1}},before);
-  map.addLayer({id:'itin',type:'line',source:'itin',layout:lay,paint:{'line-color':'#d52b1e','line-width':['interpolate',['linear'],['zoom'],6,2.6,12,4.5],'line-dasharray':[1.4,1.6]}},before)}
+  map.addLayer({id:'itin-glow',type:'line',source:'itin',layout:lay,paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],6,7,12,11],'line-opacity':.85,'line-blur':1}},before);
+  map.addLayer({id:'itin',type:'line',source:'itin',layout:lay,paint:{'line-color':'#d52b1e','line-width':['interpolate',['linear'],['zoom'],6,3.2,12,5],'line-dasharray':[1.4,1.5]}},before)}
 function itinSet(c){map.getSource('itin').setData({type:'FeatureCollection',features:c.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}]:[]})}
 function note(i){const a=ac();if(!a)return;const o=a.createOscillator();o.type='sine';o.frequency.value=523.25*Math.pow(2,[0,2,4,7,9,12,14,16,19,21,24][i%11]/12);const t0=a.currentTime;env(a,o,t0,.12,.7);o.start(t0);o.stop(t0+.75)}
 function boom(){const a=ac();if(!a)return;const t0=a.currentTime,o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(320,t0);o.frequency.exponentialRampToValueAtTime(45,t0+.35);env(a,o,t0,.35,.45);o.start(t0);o.stop(t0+.5);thump()}
 function fireworks(x){if(reduce)return;const cv=$('fw'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);cv.classList.add('on');
-  let P=[],n=0;const cols=['#d52b1e','#f2c230','#ffffff','#ff8a7a','#ffe27a','#7fd3ff'];
+  let P=[],n=0;const R0=Math.max(2.6,Math.min(4,W/480)),SP=Math.max(1,W/1100),cols=['#d52b1e','#f2c230','#ffffff','#ff8a7a','#ffe27a','#7fd3ff'];
   const burst=()=>{const c=map.project([x.lon,x.lat]),bx=c.x+(Math.random()-.5)*Math.min(320,W*.5),by=c.y-110-Math.random()*Math.min(180,H*.25),col=cols[n++%cols.length];
-    for(let i=0;i<80;i++){const a=Math.random()*Math.PI*2,v=1.4+Math.random()*3.4;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.22?'#fff':col})}boom()};
+    for(let i=0;i<110;i++){const a=Math.random()*Math.PI*2,v=(1.4+Math.random()*3.4)*SP;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.22?'#fff':col})}boom()};
   [0,550,1000,1600,2100,2500,3100,3600,4200,4500].forEach(ms=>setTimeout(burst,ms));
-  const t0=performance.now(),fr=now=>{g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
-    for(const q of P){q.x+=q.vx;q.y+=q.vy;q.vy+=.045;q.vx*=.985;q.vy*=.985;q.l-=.011;if(q.l>0){g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,2.2,0,7);g.fill()}}
+  const t0=performance.now(),fr=now=>{g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+    for(const q of P){q.x+=q.vx;q.y+=q.vy;q.vy+=.045;q.vx*=.985;q.vy*=.985;q.l-=.011;if(q.l>0){g.globalAlpha=q.l;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,R0*(.6+.4*q.l),0,7);g.fill()}}
     P=P.filter(q=>q.l>0);g.globalAlpha=1;if(now-t0<7200)requestAnimationFrame(fr);else{g.clearRect(0,0,W,H);cv.classList.remove('on')}};requestAnimationFrame(fr)}
 let pendingFinale=false;
 function finale(){if(!map)return;['modal','pz','pp','al'].forEach(id=>$(id).classList.remove('show'));$('card').classList.remove('show');document.body.classList.remove('cardopen');$('hunt').classList.remove('show');
