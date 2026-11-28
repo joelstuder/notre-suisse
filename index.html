@@ -43,7 +43,7 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .door .leaf{position:absolute;inset:0;border-radius:12px 12px 8px 8px;background:var(--red);color:#fff;display:grid;place-items:center;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden;box-shadow:inset 0 0 0 4px rgba(255,255,255,.22),inset 0 -14px 0 rgba(0,0,0,.08)}
 .door .leaf .num{font-size:calc(var(--dw)*.46);font-weight:800;line-height:1}
 .door .leaf small{position:absolute;bottom:6px;left:0;right:0;font-size:clamp(7px,calc(var(--dw)*.155),11px);font-weight:700;opacity:.9;white-space:nowrap;letter-spacing:-.02em}
-.door .leaf::after{content:"";position:absolute;right:9px;top:52%;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.door .leaf::after{content:"";position:absolute;right:5px;top:52%;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .door.open .leaf{transform:rotateY(-108deg)}
 .door.locked{cursor:not-allowed;background:#e4e2dc;box-shadow:0 3px 0 rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.1);opacity:.62}
 .door.locked .leaf{background:linear-gradient(#b9bfc0,#a3aaab);color:#eef0f0;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
@@ -271,7 +271,7 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .acell.slot{background:#fff8e6;box-shadow:0 0 0 2px #f2c230,0 0 14px rgba(242,194,48,.6);animation:slotp 1.2s ease-in-out infinite}
 .acell.slot .im{background:none;border:2px dashed #e0c47a}
 @keyframes slotp{50%{box-shadow:0 0 0 3px #f2c230,0 0 22px rgba(242,194,48,.9)}}
-.acell.fly{position:fixed;z-index:12;margin:0;pointer-events:none;transform-origin:50% 50%;box-shadow:0 18px 40px rgba(0,0,0,.4)}.acell.fly span:last-child{opacity:0}.acell.fly{will-change:transform}
+.acell.fly{position:fixed;z-index:12;margin:0;pointer-events:none;transform-origin:50% 50%;box-shadow:0 18px 40px rgba(0,0,0,.4)}.acell.fly span:last-child{opacity:0}.acell.fly{box-sizing:border-box;aspect-ratio:auto}
 .acell.stuck::before,.acell.stuck::after{content:"";position:absolute;z-index:2;width:34%;height:12%;background:rgba(255,245,200,.78);box-shadow:0 1px 2px rgba(0,0,0,.15);animation:tape .35s ease-out both}
 .acell.stuck::before{top:-5%;left:-8%;transform:rotate(-38deg)}
 .acell.stuck::after{bottom:-3%;right:-8%;transform:rotate(-38deg);animation-delay:.12s}
@@ -660,21 +660,22 @@ function albumStick(d){const x=DAYS[d-1],tok=++albTok;set('aback',t().back);set(
   const sl=g.querySelector('[data-slot]');if(!sl){fin();return}
   const gb=g.getBoundingClientRect(),sb0=sl.getBoundingClientRect();g.scrollTop+=sb0.top-gb.top-(gb.height-sb0.height)/2;
   const b=sl.getBoundingClientRect(),w=sl.offsetWidth,h=sl.offsetHeight,cx=b.left+b.width/2,cy=b.top+b.height/2,r=((d*29)%10)-5;
-  /* la photo trouvée reste au centre, en grand, dès le premier instant (pas de saut petit → grand) */
-  const k=Math.min(innerWidth*.5,innerHeight*.56,440)/w,dx=innerWidth/2-cx,dy=innerHeight/2-cy-10;
+  /* la photo trouvée reste au centre comme un vrai polaroïd, dès le premier instant, puis rétrécit jusqu'à la case vide */
+  const W=Math.min(innerWidth*.46,(innerHeight*.62-56)*4/3+24,440),H=(W-24)*3/4+56,X=innerWidth/2-W/2,Y=innerHeight/2-H/2-8;
   const f=document.createElement('div');f.className='acell fly';
-  f.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;transform:translate(${dx}px,${dy}px) scale(${k}) rotate(-5deg)`;
+  f.style.cssText=`left:${X}px;top:${Y}px;width:${W}px;height:${H}px;padding:12px 12px 44px;border-radius:4px;transform:rotate(-5deg)`;
   f.innerHTML=(x.photo?`<span class="im" style="background-image:url('${esc(x.photo.src)}')"></span>`:'<span class="im ph"></span>')+`<span>${d}.12</span>`;
   document.body.appendChild(f);void cv.offsetWidth;
   setTimeout(()=>{if(tok===albTok)cv.classList.add('open')},300);
   setTimeout(()=>{if(tok===albTok)cv.hidden=true},1450);
-  const T=3000,at=v=>v/T,sh='0 30px 60px rgba(0,0,0,.45)';
+  const T=3000,at=v=>v/T,sh='0 30px 60px rgba(0,0,0,.45)',big={left:X+'px',width:W+'px',height:H+'px',padding:'12px 12px 44px',borderRadius:'4px',boxShadow:sh},
+    end={left:cx-w/2+'px',top:cy-h/2+'px',width:w+'px',height:h+'px',padding:'4px 4px 16px',borderRadius:'3px'};
   const a=f.animate([
-    {transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(-5deg)`,boxShadow:sh},
-    {transform:`translate(${dx}px,${dy-6}px) scale(${k*1.02}) rotate(-3deg)`,boxShadow:sh,offset:at(800),easing:'ease-in-out'},
-    {transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(-4deg)`,boxShadow:sh,offset:at(1450),easing:'cubic-bezier(.5,0,.2,1)'},
-    {transform:`translate(0,0) scale(1.14) rotate(${r+3}deg)`,boxShadow:'0 12px 22px rgba(0,0,0,.35)',offset:at(2600),easing:'cubic-bezier(.3,0,.3,1)'},
-    {transform:`translate(0,0) scale(1) rotate(${r}deg)`,boxShadow:'0 2px 8px rgba(0,0,0,.2)'}],
+    {...big,top:Y+'px',transform:'rotate(-5deg)'},
+    {...big,top:Y-6+'px',transform:'rotate(-3deg)',offset:at(800),easing:'ease-in-out'},
+    {...big,top:Y+'px',transform:'rotate(-4deg)',offset:at(1450),easing:'cubic-bezier(.5,0,.2,1)'},
+    {...end,transform:`scale(1.14) rotate(${r+3}deg)`,boxShadow:'0 12px 22px rgba(0,0,0,.35)',offset:at(2600),easing:'cubic-bezier(.3,0,.3,1)'},
+    {...end,transform:`rotate(${r}deg)`,boxShadow:'0 2px 8px rgba(0,0,0,.2)'}],
     {duration:T,fill:'forwards'});
   a.onfinish=()=>fin(f)}
 $('bpass').onclick=()=>{ac();openPassport(null)};
