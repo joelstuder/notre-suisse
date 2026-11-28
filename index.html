@@ -653,7 +653,7 @@ $('alclose').onclick=()=>{albTok++;$('al').classList.remove('show');$('acover').
 let albTok=0;
 function albumStick(d){const x=DAYS[d-1],tok=++albTok;set('aback',t().back);set('acb',t().alb);set('acs',t().acs);
   const cv=$('acover'),g=$('agrid');document.querySelectorAll('.acell.fly').forEach(e=>e.remove());
-  drawAlbum(d);
+  drawAlbum(d);$('almsg').textContent='\u00a0';   // place réservée pour le message de fin (pas de saut)
   const fin=f=>{if(tok!==albTok)return;drawAlbum();const c=g.querySelector(`[data-d="${d}"]`);if(c)c.classList.add('stuck');if(f)f.remove();thump();$('almsg').textContent=t()[nextKey(d)]};
   if(reduce){cv.hidden=true;$('al').classList.add('show');fin();return}
   cv.classList.remove('open');cv.hidden=false;$('al').classList.add('show');
