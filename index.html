@@ -1008,7 +1008,7 @@ function applySnow(){if(!map||!map.getLayer('snow'))return;const line=3000-snowD
    et rien ne se pose à moins de 1,2 km d'un lieu du calendrier (pas de doublon ni de chevauchement avec les 24 icônes) */
 function titlePos(){if(!map)return;const T=$('mtitle'),z=map.getZoom();
   let o=Math.max(0,Math.min(1,1-(z-(HOME.zoom+.35))/.5));
-  const top=document.querySelector('.head').getBoundingClientRect().bottom+10,p=map.project([8.45,47.81]),h=T.offsetHeight||110,avail=p.y-24-top,sc=Math.max(.5,Math.min(1,avail/h));
+  const top=document.querySelector('.head').getBoundingClientRect().bottom+10,p=map.project([8.45,47.81]),h=T.offsetHeight||110,avail=p.y-24-top,sc=Math.max(.45,Math.min(1,avail/h,(innerWidth-130)/(T.offsetWidth||400)));
   if(avail<h*.5)o=0;T.style.opacity=o.toFixed(3);if(o>0)T.style.transform='translate(-50%,'+Math.round(Math.max(top,p.y-24-h*sc))+'px) scale('+sc.toFixed(3)+')'}
 /* ---------- final du 24 : le trait de notre itinéraire relie les 24 lieux, puis feu d'artifice sur Montreux ---------- */
 function itinCoords(){const P=DAYS.map(x=>[x.lon,x.lat]),out=[];
