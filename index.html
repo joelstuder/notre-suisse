@@ -213,10 +213,6 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .stamp.slam{animation:slam .45s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes slam{0%{transform:scale(2.4) rotate(var(--r));opacity:0}70%{opacity:1}100%{transform:scale(1) rotate(var(--r))}}
 .ppmsg{margin:0;font:800 28px/1 "Baloo 2",sans-serif;color:#fff;min-height:28px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(10,30,35,.45)}
-.intro .box{background:var(--bg);border-radius:22px;padding:28px 26px;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.intro h1{margin:0 0 8px;font-size:44px;line-height:1}
-.intro .tag{font-size:16px;margin-bottom:14px}
 .veil{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#e6eef2;color:#3d5560;font-weight:700;transition:opacity .6s}
 .veil.off{opacity:0;pointer-events:none}
 .prev{position:fixed;top:max(12px,env(safe-area-inset-top));right:60px;z-index:5;background:#1f2a1f;color:#fff;border-radius:12px;padding:6px 10px;font-size:13px;display:none;gap:8px;align-items:center;flex-wrap:wrap}
@@ -331,13 +327,52 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 
 .clouds{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;overflow:hidden;transform-origin:50% 50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.55),rgba(240,246,250,.85))}
 .clouds i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,255,255,.85) 40%,rgba(232,240,246,.5) 70%,rgba(255,255,255,0));filter:blur(8px)}
+
+/* ---------- mode d'emploi ---------- */
+#bhelp{color:var(--ink)}
+@media (max-width:430px){.head{gap:5px}.head .ib{width:40px;height:40px;padding:7px}.lang button{min-width:34px}}
+.btn:disabled{opacity:.6;cursor:default;font-variant-numeric:tabular-nums}
+.guide{position:fixed;inset:0;z-index:11}
+.guide[hidden]{display:none}
+.guide .gdim{position:absolute;inset:0;width:100%;height:100%}
+.guide .gdim rect.ghole{transition:x .35s,y .35s,width .35s,height .35s}
+.gring{position:fixed;pointer-events:none;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 4px rgba(242,194,48,.25),0 0 26px rgba(242,194,48,.75);animation:gpulse 1.6s ease-in-out infinite;transition:left .35s,top .35s,width .35s,height .35s,opacity .25s}
+@keyframes gpulse{50%{box-shadow:0 0 0 9px rgba(242,194,48,.12),0 0 34px rgba(242,194,48,.95)}}
+.gbox{position:fixed;left:50%;transform:translateX(-50%);width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:22px;padding:22px 24px 16px;box-shadow:0 20px 60px rgba(0,0,0,.4);transition:top .35s;scrollbar-width:thin;box-sizing:border-box}
+.gbox .gx{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--mute);font-size:24px;line-height:1}
+.gbox .gin{animation:gin .35s ease-out}
+@keyframes gin{from{opacity:0;transform:translateY(8px)}}
+.gbox .gart{display:flex;justify-content:center;gap:6px;margin:0 0 6px;height:74px}
+.gbox .gart svg{height:100%;width:auto}
+.gbox .gtag{display:block;text-align:center;color:var(--red);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 2px}
+.gbox h2{margin:0 0 10px;text-align:center;font:800 28px/1.1 "Baloo 2",Nunito,sans-serif}
+.gbox p{margin:0 0 10px;line-height:1.45}
+.gbox ul{margin:0 0 10px;padding-left:20px;line-height:1.45}.gbox li{margin:0 0 6px}
+.gbox .gl{list-style:none;padding:0}
+.gbox .gl li{display:flex;gap:12px;align-items:center;margin:0 0 9px}
+.gbox .gi{flex:none;min-width:48px;height:40px;border-radius:20px;background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.15);display:grid;place-items:center;padding:0 8px;box-sizing:border-box;font-weight:800;font-size:14px;white-space:nowrap}
+.gbox .gi svg{width:26px;height:26px;display:block}
+.gbox .gi.c{color:var(--ink)}
+.gbox .glang{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.gbox .glang button{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:800 19px/1.1 Nunito,sans-serif}
+.gbox .glang button small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:3px}
+.gbox .glang button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px rgba(213,43,30,.18)}
+.gbox .gsm{font-size:13px;color:var(--mute);text-align:center}
+.gbox .gbig{text-align:center;font:800 30px/1.2 "Baloo 2",Nunito,sans-serif;color:var(--red);margin:4px 0 8px}
+.gnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:sticky;bottom:-16px;background:var(--bg);padding:8px 0 4px}
+.gnav .btn{min-width:96px}
+.gnav .btn[hidden]{visibility:hidden;display:inline-block}
+.gdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.gdots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line)}
+.gdots button.on{background:var(--red);transform:scale(1.25)}
+@media (max-width:430px){.gbox{padding:18px 16px 12px}.gbox h2{font-size:24px}.gbox .gart{height:58px}.gnav .btn{min-width:80px;padding:0 12px}.gdots{gap:4px}.gdots button{width:7px;height:7px}}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <header class="head">
   <span class="lang" role="group" aria-label="Langue"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button></span>
-  <button class="ib" id="bmsg"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff7dc" stroke="#d52b1e" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#d52b1e" stroke-width="2"/><path d="M16 24c-3-2-5-4-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 2-2 4-5 6z" fill="#d52b1e"/></svg></button><button class="ib" id="bpass"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="3" fill="#b3121f"/><rect x="13.5" y="9" width="5" height="14" fill="#fff"/><rect x="9" y="13.5" width="14" height="5" fill="#fff"/></svg></button><button class="ib" id="balb"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="20" height="18" rx="2" fill="#fff" stroke="#8a9aa3" stroke-width="1.5" transform="rotate(-8 14 17)"/><rect x="9" y="6" width="20" height="18" rx="2" fill="#fff" stroke="#8a9aa3" stroke-width="1.5"/><rect x="11.5" y="8.5" width="15" height="10" fill="#9fd16b"/><path d="M11.5 18.5l5-6 4 4 2-2 4 4z" fill="#5cae46"/><circle cx="23" cy="11.5" r="1.6" fill="#f2c230"/></svg></button><button class="ib" id="bfs"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="fsp" d="M5 12V5h7M27 12V5h-7M5 20v7h7M27 20v7h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="ib" id="bmsg"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff7dc" stroke="#d52b1e" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#d52b1e" stroke-width="2"/><path d="M16 24c-3-2-5-4-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 2-2 4-5 6z" fill="#d52b1e"/></svg></button><button class="ib" id="bpass"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="3" fill="#b3121f"/><rect x="13.5" y="9" width="5" height="14" fill="#fff"/><rect x="9" y="13.5" width="14" height="5" fill="#fff"/></svg></button><button class="ib" id="balb"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="20" height="18" rx="2" fill="#fff" stroke="#8a9aa3" stroke-width="1.5" transform="rotate(-8 14 17)"/><rect x="9" y="6" width="20" height="18" rx="2" fill="#fff" stroke="#8a9aa3" stroke-width="1.5"/><rect x="11.5" y="8.5" width="15" height="10" fill="#9fd16b"/><path d="M11.5 18.5l5-6 4 4 2-2 4 4z" fill="#5cae46"/><circle cx="23" cy="11.5" r="1.6" fill="#f2c230"/></svg></button><button class="ib" id="bfs"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="fsp" d="M5 12V5h7M27 12V5h-7M5 20v7h7M27 20v7h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" id="bhelp"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.4 12.6a3.7 3.7 0 1 1 5.3 3.3c-1.2.6-1.7 1.4-1.7 2.6v.7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="22.8" r="1.7" fill="currentColor"/></svg></button>
 </header>
 <div class="mtitle" id="mtitle" aria-hidden="true"><div class="rib"><span class="cx"></span><span id="mth"></span></div><small><i>✦</i><span id="mts"></span><i>✦</i></small></div>
 <canvas class="fw" id="fw" aria-hidden="true"></canvas>
@@ -388,12 +423,12 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
   <div class="aview" id="aview" hidden><div class="aimg" id="aimg"></div><p id="acap"></p><div class="row"><button class="btn" id="ago"></button><button class="btn ghost" id="aback"></button></div></div>
   <div class="row"><button class="btn" id="alclose"></button></div>
 </div></div>
-<div class="intro" id="intro"><div class="box">
-  <span class="tag" id="itag"></span>
-  <h1 id="ih"></h1>
-  <p id="i1"></p><p id="i2"></p>
-  <div class="row"><button class="btn" id="go"></button></div>
-</div></div>
+<div class="guide" id="guide" hidden>
+  <svg class="gdim" aria-hidden="true"><defs><mask id="gmask"><rect width="100%" height="100%" fill="#fff"/><rect class="ghole" id="ghole" rx="16" x="0" y="0" width="0" height="0" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="rgba(8,22,28,.62)" mask="url(#gmask)"/></svg>
+  <div class="gring" id="gring" style="opacity:0"></div>
+  <div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gh"><button class="gx" id="gx" hidden>×</button><div id="gc"></div>
+    <div class="gnav"><button class="btn ghost" id="gback"></button><span class="gdots" id="gdots"></span><button class="btn" id="gnext"></button></div></div>
+</div>
 <div class="veil" id="veil"><div class="vl"><i></i><b>Notre Suisse</b><span id="vlp"></span><em><u id="vlb"></u></em></div></div>
 <script src="maplibre-gl.js"></script>
 <script>
@@ -562,7 +597,7 @@ if(!Array.isArray(st.stamped))st.stamped=[...st.found];   // tampon du passeport
 const stamped=d=>st.stamped.includes(d);
 const save=()=>{try{localStorage.setItem('notre-suisse-v2',JSON.stringify(st))}catch(e){}};
 const T={fr:{title:'Notre Suisse',msg:'Le message',pass:'Passeport',alb:'Album photo',pfound:'Photo trouvée',pmiss:'Photo à trouver',albnone:'Pas encore trouvée',back:'Retour',to2d:'Vue de dessus',to3d:'Vue en relief',
-  itag:'Calendrier de l\'Avent',ih:'Pour Angie',i1:'Chaque jour jusqu\'à Noël, une porte s\'ouvre sur un endroit de Suisse où je veux t\'emmener quand tu seras là.',i2:'Chaque jour, une photo de nous se cache aussi quelque part en Suisse. Des indices et un thermomètre chaud/froid t\'aident à la trouver. Chaque lieu te donne un tampon dans ton passeport, et chaque photo une lettre du message et une place dans l\'album.',hunt:'La photo du jour se cache quelque part en Suisse.',huntk:d=>`Chasse à la photo · Jour ${d}`,huntb:'Chasse à la photo',cmpb:'Activer la boussole',tsd:d=>`${d} décembre`,tsq:'Où allons-nous ?',ago:'Y retourner',loadch:'Chargement de la Suisse',loadpl:'Chargement du lieu',fs:'Plein écran',fsx:'Quitter le plein écran',nofs:'Le plein écran n\'est pas disponible ici : ouvre la carte dans son propre onglet.',rose:'Glisse autour du cadran pour tourner, clique pour revenir au nord',rotl:'Tourner à gauche',rotr:'Tourner à droite',toHz:'Vue rasante',colday:n=>`Sa couleur se révélera le ${n} décembre.`,pics:(i,n)=>`${i} / ${n}`,more:(i,n)=>`Un autre indice (${i}/${n})`,tip:'Suis la boussole : elle montre la direction et la distance. Quand elle devient rouge, zoome tout près et cherche l\'appareil photo.',heat:['Glacial','Froid','Frais','Tiède','Chaud','Brûlant','Brûlant, zoome encore'],gauge:d=>`Photo du jour ${d}`,toward:['vers le nord','vers le nord-est',"vers l'est",'vers le sud-est','vers le sud','vers le sud-ouest',"vers l'ouest",'vers le nord-ouest'],dist:k=>k>100?'à plus de 100 km':k<1?'à moins d\'1 km':`à environ ${k} km`,go:'Ouvrir le calendrier',
+  itag:'Calendrier de l\'Avent',ih:'Pour Angie',i1:'Chaque jour jusqu\'à Noël, une porte s\'ouvre sur un endroit de Suisse où je veux t\'emmener quand tu seras là.',i2:'Chaque jour, une photo de nous se cache aussi quelque part en Suisse. Des indices et un thermomètre chaud/froid t\'aident à la trouver. Chaque lieu te donne un tampon dans ton passeport, et chaque photo une lettre du message et une place dans l\'album.',hunt:'La photo du jour se cache quelque part en Suisse.',huntk:d=>`Chasse à la photo · Jour ${d}`,huntb:'Chasse à la photo',cmpb:'Activer la boussole',tsd:d=>`${d} décembre`,tsq:'Où allons-nous ?',ago:'Y retourner',loadch:'Chargement de la Suisse',loadpl:'Chargement du lieu',fs:'Plein écran',fsx:'Quitter le plein écran',nofs:'Le plein écran n\'est pas disponible ici : ouvre la carte dans son propre onglet.',rose:'Glisse autour du cadran pour tourner, clique pour revenir au nord',rotl:'Tourner à gauche',rotr:'Tourner à droite',toHz:'Vue rasante',colday:n=>`Sa couleur se révélera le ${n} décembre.`,pics:(i,n)=>`${i} / ${n}`,more:(i,n)=>`Un autre indice (${i}/${n})`,tip:'Suis la boussole : elle montre la direction et la distance. Quand elle devient rouge, zoome tout près et cherche l\'appareil photo.',heat:['Glacial','Froid','Frais','Tiède','Chaud','Brûlant','Brûlant, zoome encore'],gauge:d=>`Photo du jour ${d}`,toward:['vers le nord','vers le nord-est',"vers l'est",'vers le sud-est','vers le sud','vers le sud-ouest',"vers l'ouest",'vers le nord-ouest'],dist:k=>k>100?'à plus de 100 km':k<1?'à moins d\'1 km':`à environ ${k} km`,go:'Ouvrir le calendrier',help:'Mode d\'emploi',gback:'Retour',gnext:'Suivant',gstart:'C\'est parti !',hwait:w=>`Indice suivant dans ${w} s`,cwait:w=>`Boussole dans ${w} s`,
   day:'Jour',again:'Revoir le lieu',overview:'Vue d\'ensemble',dirs:['au nord','au nord-est',"à l'est",'au sud-est','au sud','au sud-ouest',"à l'ouest",'au nord-ouest'],
   clue:(m,d)=>`<strong>Une photo de nous se cache par ici.</strong> Environ ${m} m ${d} du monument. Il faudra zoomer très près pour la voir.`,
   got:l=>`<strong>Photo trouvée.</strong> Ta lettre : ${l}`,ph:d=>`Ici, notre photo n°${d} et un petit mot`,letter:'Lettre trouvée',cont:'Continuer',
@@ -570,7 +605,7 @@ const T={fr:{title:'Notre Suisse',msg:'Le message',pass:'Passeport',alb:'Album p
   prev:'Aperçu',snow:'Jour simulé',finb:'Final',openme:'Ouvre-moi !',huntnow:'Et maintenant, trouve notre photo !',acs:'NOTRE SUISSE',reset:'Réinitialiser',pzt:'Le message',pzp:'Glisse les lettres dans les cases. Chaque couleur de case est un mot, et la couleur d\'une lettre se révèle 5 jours après sa découverte.',none:'Pas encore de lettre : trouve les photos cachées.',clear:'Tout retirer',close:'Fermer',wrong:'Pas encore, essaie un autre ordre',win:'Joyeux Noël, mon amour.',
   ppc:'PASSEPORT',pps:'NOTRE SUISSE',pph:'Visas',tomorrow:'À demain !',next:'Une autre porte t\'attend',xmas:'Joyeux Noël !',loading:'Chargement de la carte…'},
  en:{title:'Our Switzerland',msg:'The message',pass:'Passport',alb:'Photo album',pfound:'Photo found',pmiss:'Photo to find',albnone:'Not found yet',back:'Back',to2d:'Top view',to3d:'3D view',
-  itag:'Advent calendar',ih:'For Angie',i1:'Every day until Christmas, a door opens on a place in Switzerland where I want to take you once you\'re here.',i2:'Every day, a photo of us is also hidden somewhere in Switzerland. Hints and a hot/cold thermometer help you find it. Each place gives you a stamp in your passport, and each photo a letter of the message and a spot in the album.',hunt:'Today\'s photo is hidden somewhere in Switzerland.',huntk:d=>`Photo hunt · Day ${d}`,huntb:'Photo hunt',cmpb:'Turn on the compass',tsd:d=>`December ${d}`,tsq:'Where are we off to?',ago:'Take me back there',loadch:'Loading Switzerland',loadpl:'Loading the place',fs:'Full screen',fsx:'Exit full screen',nofs:'Full screen isn\'t available here: open the map in its own tab.',rose:'Drag around the dial to turn, click to face north',rotl:'Turn left',rotr:'Turn right',toHz:'Horizon view',colday:n=>`Its colour will show on December ${n}.`,pics:(i,n)=>`${i} / ${n}`,more:(i,n)=>`Another hint (${i}/${n})`,tip:'Follow the compass: it shows the direction and the distance. When it turns red, zoom right in and look for the camera.',heat:['Freezing','Cold','Cool','Warm','Hot','Burning','Burning, zoom in more'],gauge:d=>`Day ${d} photo`,toward:['to the north','to the north-east','to the east','to the south-east','to the south','to the south-west','to the west','to the north-west'],dist:k=>k>100?'more than 100 km away':k<1?'less than 1 km away':`about ${k} km away`,go:'Open the calendar',
+  itag:'Advent calendar',ih:'For Angie',i1:'Every day until Christmas, a door opens on a place in Switzerland where I want to take you once you\'re here.',i2:'Every day, a photo of us is also hidden somewhere in Switzerland. Hints and a hot/cold thermometer help you find it. Each place gives you a stamp in your passport, and each photo a letter of the message and a spot in the album.',hunt:'Today\'s photo is hidden somewhere in Switzerland.',huntk:d=>`Photo hunt · Day ${d}`,huntb:'Photo hunt',cmpb:'Turn on the compass',tsd:d=>`December ${d}`,tsq:'Where are we off to?',ago:'Take me back there',loadch:'Loading Switzerland',loadpl:'Loading the place',fs:'Full screen',fsx:'Exit full screen',nofs:'Full screen isn\'t available here: open the map in its own tab.',rose:'Drag around the dial to turn, click to face north',rotl:'Turn left',rotr:'Turn right',toHz:'Horizon view',colday:n=>`Its colour will show on December ${n}.`,pics:(i,n)=>`${i} / ${n}`,more:(i,n)=>`Another hint (${i}/${n})`,tip:'Follow the compass: it shows the direction and the distance. When it turns red, zoom right in and look for the camera.',heat:['Freezing','Cold','Cool','Warm','Hot','Burning','Burning, zoom in more'],gauge:d=>`Day ${d} photo`,toward:['to the north','to the north-east','to the east','to the south-east','to the south','to the south-west','to the west','to the north-west'],dist:k=>k>100?'more than 100 km away':k<1?'less than 1 km away':`about ${k} km away`,go:'Open the calendar',help:'How it works',gback:'Back',gnext:'Next',gstart:'Let\'s go!',hwait:w=>`Next hint in ${w}s`,cwait:w=>`Compass in ${w}s`,
   day:'Day',again:'Fly back',overview:'Whole map',dirs:['north','north-east','east','south-east','south','south-west','west','north-west'],
   clue:(m,d)=>`<strong>A photo of us is hidden around here.</strong> About ${m} m ${d} of the landmark. You'll need to zoom in very close to spot it.`,
   got:l=>`<strong>Photo found.</strong> Your letter: ${l}`,ph:d=>`Our photo no. ${d} and a little note go here`,letter:'Letter found',cont:'Continue',
@@ -616,7 +651,7 @@ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
 function drawTexts(){
   if($('bfs')&&typeof fsUpd==='function')fsUpd();
   document.documentElement.lang=st.lang;$('lfr').setAttribute('aria-pressed',st.lang==='fr');$('len').setAttribute('aria-pressed',st.lang==='en');
-  set('ttl',t().title);set('mth',t().title);set('mts',t().itag+' · '+t().ih.replace(/^./,c=>c.toLowerCase()));set('pfin',t().finb);if(window.factPop){factPop.remove();factPop=null}set('itag',t().itag);set('ih',t().ih);set('i1',t().i1);set('i2',t().i2);set('go',t().go);[['bmsg','msg'],['bpass','pass'],['balb','alb']].forEach(([i,k])=>{$(i).setAttribute('aria-label',t()[k]);$(i).title=t()[k]});set('alt',t().alb);set('alclose',t().close);
+  set('ttl',t().title);set('mth',t().title);set('mts',t().itag+' · '+t().ih.replace(/^./,c=>c.toLowerCase()));set('pfin',t().finb);if(window.factPop){factPop.remove();factPop=null}set('itag',t().itag);set('ih',t().ih);set('i1',t().i1);set('i2',t().i2);set('go',t().go);$('bhelp').title=t().help;$('bhelp').setAttribute('aria-label',t().help);if(window.gDraw&&!$('guide').hidden)gDraw();[['bmsg','msg'],['bpass','pass'],['balb','alb']].forEach(([i,k])=>{$(i).setAttribute('aria-label',t()[k]);$(i).title=t()[k]});set('alt',t().alb);set('alclose',t().close);
   set('cgo',t().again);set('cswiss',t().overview);set('mlt',t().letter);set('mclose',t().cont);set('ppclose',t().close);set('ppc',t().ppc);set('pps',t().pps);
   set('prevt',t().prev);set('snowl',t().snow);set('reset',t().reset);set('pzt',t().pzt);set('pzp',t().pzp);set('pzclear',t().clear);set('pzclose',t().close);
   document.querySelectorAll('.flag b').forEach(b=>b.textContent=b.dataset[st.lang]);
@@ -633,12 +668,16 @@ function drawStrip(){
 }
 const LOCK='<svg class="lk" viewBox="0 0 11 13" aria-hidden="true"><path d="M2.6 6V4.3a2.9 2.9 0 0 1 5.8 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x=".5" y="5.6" width="10" height="7" rx="1.6" fill="currentColor"/></svg>';
 function polPos(x){const r=x.dist/1000,b=x.bear*Math.PI/180;return[x.lon+r*Math.sin(b)/(111.32*Math.cos(x.lat*Math.PI/180)),x.lat+r*Math.cos(b)/110.57]}
+const HWAIT=30000;   // délai entre deux indices (et avant la boussole)
+const hintLeft=d=>{const a=(st.hintAt||{})[d];return a?Math.max(0,Math.ceil((a+HWAIT-Date.now())/1000)):0};
 const clue=x=>{if(st.found.includes(x.d))return t().got(esc(letterOf(x.d)));
   if(x.photo){const H=x.photo.hints[st.lang],n=Math.min(H.length,Math.max(1,(st.hints||{})[x.d]||1));
-    return `<strong>${esc(t().hunt)}</strong><ol class="hints">${H.slice(0,n).map(h=>`<li>${esc(h)}</li>`).join('')}</ol>${n<H.length?`<button class="btn ghost sm" id="more" data-d="${x.d}">${esc(t().more(n+1,H.length))}</button>`:(st.cmp||{})[x.d]?`<div class="tip">${esc(t().tip)}</div>`:`<button class="btn sm cmpb" id="cmp" data-d="${x.d}">${esc(t().cmpb)}</button>`}`}
+    st.hintAt=st.hintAt||{};if(!st.hintAt[x.d]){st.hintAt[x.d]=Date.now();save()}const w=hintLeft(x.d);
+    return `<strong>${esc(t().hunt)}</strong><ol class="hints">${H.slice(0,n).map(h=>`<li>${esc(h)}</li>`).join('')}</ol>${n<H.length?`<button class="btn ghost sm" id="more" data-d="${x.d}"${w?' disabled':''}>${esc(w?t().hwait(w):t().more(n+1,H.length))}</button>`:(st.cmp||{})[x.d]?`<div class="tip">${esc(t().tip)}</div>`:`<button class="btn sm cmpb" id="cmp" data-d="${x.d}"${w?' disabled':''}>${esc(w?t().cwait(w):t().cmpb)}</button>`}`}
   return t().clue(Math.round(x.dist/100)*100,t().dirs[Math.round(x.bear/45)%8])};
 $('cc').addEventListener('click',e=>{if(e.target.id!=='cmp')return;const d=+e.target.dataset.d;st.cmp=st.cmp||{};st.cmp[d]=true;save();$('cc').innerHTML=clue(DAYS[d-1]);heat()});
-$('cc').addEventListener('click',e=>{if(e.target.id!=='more')return;const d=+e.target.dataset.d;st.hints=st.hints||{};st.hints[d]=Math.max(1,st.hints[d]||1)+1;save();$('cc').innerHTML=clue(DAYS[d-1])});
+$('cc').addEventListener('click',e=>{if(e.target.id!=='more')return;const d=+e.target.dataset.d;st.hints=st.hints||{};st.hints[d]=Math.max(1,st.hints[d]||1)+1;st.hintAt=st.hintAt||{};st.hintAt[d]=Date.now();save();$('cc').innerHTML=clue(DAYS[d-1])});
+setInterval(()=>{const b=$('more')||$('cmp');if(b&&b.disabled)$('cc').innerHTML=clue(DAYS[+b.dataset.d-1])},1000);
 let cur=null;
 let gi=0;
 function galHTML(G){return `<div class="gal"><span class="cnt" id="gcnt"></span><button class="stage" id="gstage" aria-label="Photo">${G.map((g,i)=>`<img class="s${i===gi?' on':''}" src="${esc(g.src)}" alt="" style="object-position:${esc(g.pos||'50% 50%')}">`).join('')}<span class="cap" id="gcap"></span></button>${G.length>1?'<button class="nv p" id="gp" aria-label="‹">‹</button><button class="nv n" id="gn" aria-label="›">›</button>':''}</div>${G.length>1?`<div class="thumbs" id="gth">${G.map((g,i)=>`<button data-i="${i}" class="${i===gi?'on':''}" aria-label="${i+1}"><img src="${esc(g.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`}
@@ -1100,10 +1139,106 @@ const hovered=new Set();$('strip').addEventListener('pointerover',e=>{const b=e.
 $('cx').onclick=()=>closeCard();
 $('cgo').onclick=()=>cur&&fly(cur);
 $('cswiss').onclick=()=>{closeCard();map.setMaxZoom(11.99);map.flyTo({...HOME,padding:{top:0,bottom:0,left:0,right:0},duration:2600})};
-$('go').onclick=()=>{$('intro').remove();st.intro=true;save();ac()};
 $('lfr').onclick=()=>{st.lang='fr';save();drawTexts()};
 $('len').onclick=()=>{st.lang='en';save();drawTexts()};
-if(st.intro)$('intro').remove();
+/* ---------- mode d'emploi (remplace l'ancien écran d'accueil) ----------
+   S'ouvre tout seul le 1er décembre (heure de New York) à chaque visite, et à la toute première visite.
+   Ensuite : bouton « ? » dans la barre du haut. En aperçu : s'ouvre seul si le jour simulé = 1. */
+const GART={
+  heart:'<svg viewBox="0 0 64 64"><path d="M32 56C14 44 5 34 5 22A13 13 0 0 1 32 15a13 13 0 0 1 27 7c0 12-9 22-27 34z" fill="#d52b1e"/><path d="M28 21h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/></svg>',
+  door:'<svg viewBox="0 0 72 64"><rect x="6" y="4" width="42" height="56" rx="6" fill="#a91d13"/><rect x="10" y="8" width="34" height="48" rx="3" fill="#fff4cc"/><path d="M10 56l34-48v48z" fill="#f2c230" opacity=".35"/><path d="M27 42c-5-3.4-8-6-8-9a4 4 0 0 1 8-1.6 4 4 0 0 1 8 1.6c0 3-3 5.6-8 9z" fill="#d52b1e"/><path d="M44 8l20-6v62l-20-8z" fill="#d52b1e" stroke="#a91d13" stroke-width="1.5" stroke-linejoin="round"/><text x="0" y="0" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="19" fill="#f2c230" text-anchor="middle" transform="translate(54 39) skewY(-17)">1</text><circle cx="48" cy="33" r="1.8" fill="#f2c230"/><path d="M8 2l1.6 3.4 3.4 1.6-3.4 1.6L8 12l-1.6-3.4L3 7l3.4-1.6z" fill="#f2c230"/></svg>',
+  hunt:'<svg viewBox="0 0 64 64"><g transform="rotate(-7 32 32)"><rect x="9" y="6" width="40" height="48" rx="2" fill="#fff" stroke="#d9d3c3" stroke-width="1.5"/><rect x="13" y="10" width="32" height="30" fill="#9cc6d8"/><path d="M13 40l10-14 7 9 5-6 10 11z" fill="#4f8a5b"/><circle cx="38" cy="17" r="3.5" fill="#f2c230"/><path d="M29 49c-3-2-5-3.5-5-5a2 2 0 0 1 5-1 2 2 0 0 1 5 1c0 1.5-2 3-5 5z" fill="#d52b1e"/></g><circle cx="47" cy="45" r="11" fill="none" stroke="#1f2a1f" stroke-width="4"/><path d="M55 53l6 6" stroke="#1f2a1f" stroke-width="5" stroke-linecap="round"/></svg>',
+  tiles:()=>'<svg viewBox="0 0 150 64">'+[['#b9c0c4','?'],['#d52b1e','?'],['#b9c0c4','?'],['#2f6fd6','?'],['#2e9d5b','?']].map(([c,l],k)=>`<g transform="translate(${k*30} ${k%2?6:14}) rotate(${[-6,4,-3,5,-4][k]} 13 20)"><rect width="26" height="34" rx="5" fill="${c}"/><rect width="26" height="34" rx="5" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="2"/><text x="13" y="25" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="20" fill="#fff" text-anchor="middle">${l}</text></g>`).join('')+'</svg>',
+  dial:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#111" stroke-width="2"/><path d="M16 4l3.5 12h-7z" fill="#d52b1e"/><path d="M16 28l-3.5-12h7z" fill="#1f2a1f"/></svg>'
+};
+const GT={
+fr:{
+  lang:{h:'Notre Suisse',b:'<p class="gsm" style="font-size:15px">Choisis ta langue · <i>Choose your language</i></p>'},
+  hi:{tag:'Calendrier de l\'Avent',h:'Pour Angie',b:'<p>Chaque jour jusqu\'à Noël, une porte s\'ouvre sur un endroit de Suisse où je veux t\'emmener quand tu seras là.</p><p>Chaque jour, trois petits jeux t\'attendent : <b>la porte du jour</b>, <b>la photo cachée</b> et <b>la phrase mystère</b>. Je t\'explique tout en quelques cartes.</p>'},
+  door:{tag:'Jeu 1',h:'La porte du jour',b:'<p>Chaque jour à minuit (heure de New York), une nouvelle case s\'ouvre dans la bande en bas de l\'écran. Elle brille et te dit « Ouvre-moi ! ».</p><p>Clique dessus : on s\'envole ensemble vers une activité que j\'aimerais faire avec toi. Tu y trouveras des photos, l\'histoire du lieu et notre plan parfait pour la journée.</p><p>Quand tu refermes la fiche, ton passeport reçoit le tampon du lieu.</p>'},
+  hunt:{tag:'Jeu 2',h:'La photo cachée',b:'<p>Ensuite, une photo de nous se cache sur la carte, à l\'endroit exact où elle a été prise. À toi de la retrouver !</p><ul><li>Le premier indice s\'affiche tout de suite. Les suivants se débloquent un par un, toutes les 30 secondes : prends le temps de réfléchir.</li><li>Après les indices, tu peux activer la boussole : elle t\'indique la direction, la distance, et si tu chauffes ou si tu refroidis.</li><li>Quand tu es tout près, zoome au maximum : un petit appareil photo apparaît. Clique dessus !</li></ul><p>La photo rejoint alors notre album.</p>'},
+  msg:{tag:'Jeu 3',h:'La phrase mystère',b:'<p>Chaque photo trouvée te donne une lettre. Les 24 lettres forment une phrase secrète que tu reconstitues dans l\'enveloppe, en glissant les lettres dans les cases.</p><p>Chaque couleur de case correspond à un mot. Tes lettres restent grises au début et prennent la couleur de leur mot 5 jours après leur découverte. Un peu de défi en plus !</p><p>La phrase existe en français et en anglais : si tu changes de langue, tes lettres changent aussi.</p>'},
+  top:{h:'Les boutons en haut',items:[['bmsg','Le message : tes lettres et la phrase à reconstituer'],['bpass','Le passeport : un tampon par lieu découvert'],['balb','L\'album : nos photos retrouvées. Clique sur une photo pour retourner à l\'endroit où elle a été prise'],['bfs','Le plein écran (conseillé !)'],['bhelp','Ce mode d\'emploi, si tu veux le relire'],['FR|EN','Changer de langue à tout moment']]},
+  ctrl:{h:'Les commandes de la carte',items:[['+ −','Zoomer et dézoomer'],['2D','Vue de dessus'],['3D','Vue en relief'],['hz','Vue rasante, comme si tu étais sur place'],['CH','Revenir à la vue de toute la Suisse'],['dial','La rose des vents : glisse autour pour tourner la carte, clique pour remettre le nord en haut'],['⟲ ⟳','Tourner la carte vers la gauche ou la droite']]},
+  walk:{h:'Balade-toi !',b:'<ul><li>Glisse pour te déplacer, molette ou deux doigts pour zoomer.</li><li>Pour pencher la carte : clic droit + glisser (ou deux doigts qui glissent vers le haut sur un écran tactile).</li><li>Plus tu zoomes, plus de petits dessins apparaissent. Certains monuments sont cliquables et cachent une anecdote.</li><li>Le zoom très rapproché est réservé aux lieux du calendrier.</li><li>Pour revivre un lieu déjà ouvert, clique simplement sur sa case.</li></ul>'},
+  tips:{h:'Petits conseils',b:'<ul><li>🔔 Mets le son, il y a quelques cloches de vache.</li><li>💻 Le calendrier est plus beau sur un ordinateur, en plein écran.</li><li>🔁 Reviens toujours sur le même ordinateur et le même navigateur : c\'est là que sont gardés tes tampons, tes lettres et nos photos.</li><li>❓ Ce mode d\'emploi reste disponible avec le bouton « ? » en haut.</li></ul>'},
+  end:{h:'Amuse-toi bien !',b:'<p class="gbig">Je t\'aime ❤</p>'}
+},
+en:{
+  lang:{h:'Our Switzerland',b:'<p class="gsm" style="font-size:15px">Choose your language · <i>Choisis ta langue</i></p>'},
+  hi:{tag:'Advent calendar',h:'For Angie',b:'<p>Every day until Christmas, a door opens on a place in Switzerland where I want to take you once you\'re here.</p><p>Every day, three little games are waiting for you: <b>the door of the day</b>, <b>the hidden photo</b> and <b>the mystery sentence</b>. Let me explain everything in a few cards.</p>'},
+  door:{tag:'Game 1',h:'The door of the day',b:'<p>Every day at midnight (New York time), a new door opens in the strip at the bottom of the screen. It glows and says "Open me!".</p><p>Click it: we fly off together to an activity I\'d love to do with you. You\'ll find photos, the story of the place and our perfect plan for the day.</p><p>When you close the card, your passport gets the stamp of the place.</p>'},
+  hunt:{tag:'Game 2',h:'The hidden photo',b:'<p>Then a photo of us is hidden on the map, at the exact spot where it was taken. Your turn to find it!</p><ul><li>The first hint shows up right away. The next ones unlock one by one, every 30 seconds: take your time to think.</li><li>After the hints, you can turn on the compass: it shows you the direction, the distance, and whether you\'re getting warmer or colder.</li><li>Once you\'re very close, zoom all the way in: a little camera appears. Click it!</li></ul><p>The photo then goes into our album.</p>'},
+  msg:{tag:'Game 3',h:'The mystery sentence',b:'<p>Every photo you find gives you a letter. The 24 letters make up a secret sentence that you rebuild in the envelope, by dragging the letters into the slots.</p><p>Each slot colour stands for a word. Your letters start out grey and take on their word\'s colour 5 days after you find them. A little extra challenge!</p><p>The sentence exists in both English and French: if you switch languages, your letters change too.</p>'},
+  top:{h:'The buttons at the top',items:[['bmsg','The message: your letters and the sentence to rebuild'],['bpass','The passport: one stamp for each place you discover'],['balb','The album: the photos of us you\'ve found. Click a photo to go back to where it was taken'],['bfs','Full screen (recommended!)'],['bhelp','This guide, if you want to read it again'],['FR|EN','Switch languages at any time']]},
+  ctrl:{h:'The map controls',items:[['+ −','Zoom in and out'],['2D','Top view'],['3D','3D view'],['hz','Horizon view, as if you were standing there'],['CH','Back to the view of all of Switzerland'],['dial','The compass rose: drag around it to turn the map, click it to put north back on top'],['⟲ ⟳','Turn the map left or right']]},
+  walk:{h:'Wander around!',b:'<ul><li>Drag to move around, use the scroll wheel or two fingers to zoom.</li><li>To tilt the map: right-click and drag (or slide two fingers upwards on a touch screen).</li><li>The closer you zoom, the more little drawings appear. Some landmarks can be clicked and hide a fun fact.</li><li>The very close zoom is saved for the calendar places.</li><li>To relive a place you\'ve already opened, just click its door.</li></ul>'},
+  tips:{h:'A few tips',b:'<ul><li>🔔 Turn the sound on, there are a few cowbells.</li><li>💻 The calendar looks best on a computer, in full screen.</li><li>🔁 Always come back on the same computer and the same browser: that\'s where your stamps, your letters and our photos are kept.</li><li>❓ This guide is always there behind the "?" button at the top.</li></ul>'},
+  end:{h:'Have fun!',b:'<p class="gbig">I love you ❤</p>'}
+}};
+const GUIDE=[
+  {k:'lang',art:()=>svg('flag')},
+  {k:'hi',art:()=>GART.heart},
+  {k:'door',art:()=>GART.door,tgt:()=>document.querySelector('.door.today')||[...document.querySelectorAll('.door:not(.locked)')].pop()||$('strip')},
+  {k:'hunt',art:()=>GART.hunt},
+  {k:'msg',art:()=>GART.tiles(),tgt:()=>$('bmsg')},
+  {k:'top',tgt:()=>document.querySelector('.head')},
+  {k:'ctrl',tgt:()=>document.querySelector('.maplibregl-ctrl-top-right')},
+  {k:'walk',art:()=>svg('hiker')},
+  {k:'tips',art:()=>svg('trychel')},
+  {k:'end',art:()=>GART.heart}
+];
+let gI=0;
+const gIcon=k=>{
+  if(k==='FR|EN')return '<span class="gi">FR | EN</span>';
+  if(k==='dial')return `<span class="gi">${GART.dial}</span>`;
+  if(k==='hz'){const b=document.querySelector('.maplibregl-ctrl button[data-p="82"]');return `<span class="gi c">${b?b.innerHTML:'⛰'}</span>`}
+  const e=$(k);if(e&&e.querySelector('svg'))return `<span class="gi${k==='bfs'||k==='bhelp'?' c':''}">${e.querySelector('svg').outerHTML}</span>`;
+  return `<span class="gi">${esc(k)}</span>`};
+function gDraw(){
+  const S=GUIDE[gI],c=GT[st.lang][S.k],last=gI===GUIDE.length-1;
+  let h=`<div class="gin">${S.art?`<div class="gart">${S.art()}</div>`:''}${c.tag?`<span class="gtag">${esc(c.tag)}</span>`:''}<h2 id="gh">${esc(c.h)}</h2>${c.b||''}`;
+  if(S.k==='lang')h+=`<div class="glang"><button data-l="fr" aria-pressed="${st.lang==='fr'}">Français<small>la phrase secrète en français</small></button><button data-l="en" aria-pressed="${st.lang==='en'}">English<small>the secret sentence in English</small></button></div><p class="gsm">Tu pourras changer à tout moment · <i>You can switch at any time</i> (FR | EN)</p>`;
+  if(c.items)h+=`<ul class="gl">${c.items.map(([k,txt])=>`<li>${gIcon(k)}<span>${esc(txt)}</span></li>`).join('')}</ul>`;
+  $('gc').innerHTML=h+'</div>';
+  $('gback').textContent=t().gback;$('gback').hidden=gI===0;
+  $('gnext').textContent=last?t().gstart:t().gnext;
+  $('gx').hidden=!st.guided;$('gx').setAttribute('aria-label',t().close);
+  $('gdots').innerHTML=GUIDE.map((_,k)=>`<button class="${k===gI?'on':''}" data-k="${k}" aria-label="${k+1}/${GUIDE.length}"></button>`).join('');
+  $('gbox').scrollTop=0;
+  requestAnimationFrame(gPlace);
+}
+function gPlace(){
+  if($('guide').hidden)return;
+  const S=GUIDE[gI],el=S.tgt&&S.tgt(),hole=$('ghole'),ring=$('gring'),box=$('gbox'),W=innerWidth,H=innerHeight;
+  let r=el&&el.getBoundingClientRect();if(r&&(!r.width||!r.height))r=null;
+  if(r){const p=6,x=Math.max(2,r.left-p),y=Math.max(2,r.top-p),w=Math.min(W-2,r.right+p)-x,hh=Math.min(H-2,r.bottom+p)-y;
+    [['x',x],['y',y],['width',w],['height',hh]].forEach(([a,v])=>hole.setAttribute(a,v));
+    Object.assign(ring.style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px',opacity:1});
+    r={left:x,top:y,right:x+w,bottom:y+hh}}
+  else{hole.setAttribute('width',0);hole.setAttribute('height',0);ring.style.opacity=0}
+  const bh=box.offsetHeight,bw=box.offsetWidth,bl=(W-bw)/2,m=12;
+  const cands=[(H-bh)/2,m,H-bh-m].map(v=>Math.max(m,Math.round(v)));
+  const over=top=>r?Math.max(0,Math.min(r.right,bl+bw)-Math.max(r.left,bl))*Math.max(0,Math.min(r.bottom,top+bh)-Math.max(r.top,top)):0;
+  let best=cands[0];if(r){let o=Infinity;for(const c of cands){const v=over(c);if(v<o){o=v;best=c}if(!v)break}
+    if(over(best)&&r.top>H/2)best=m}   // cible en bas (bande des cases) et manque de place : carte en haut
+  box.style.top=best+'px';
+  if(r)$('veil').classList.add('off');
+}
+function guideOpen(){gI=0;$('guide').hidden=false;gDraw();setTimeout(()=>$('gnext').focus(),50)}
+function guideClose(){$('guide').hidden=true;st.guided=true;save();ac()}
+function gGo(k){if(k<0)return;if(k>=GUIDE.length){guideClose();return}gI=k;gDraw()}
+$('gnext').onclick=()=>gGo(gI+1);
+$('gback').onclick=()=>gGo(gI-1);
+$('gx').onclick=guideClose;
+$('gdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gGo(+b.dataset.k)});
+$('gc').addEventListener('click',e=>{const b=e.target.closest('.glang button');if(!b)return;ac();st.lang=b.dataset.l;save();drawTexts();setTimeout(()=>gGo(1),220)});
+$('bhelp').onclick=guideOpen;
+addEventListener('keydown',e=>{if($('guide').hidden)return;
+  if(e.key==='ArrowRight')gGo(gI+1);else if(e.key==='ArrowLeft')gGo(gI-1);else if(e.key==='Escape'&&st.guided)guideClose();else return;e.preventDefault()});
+addEventListener('resize',()=>requestAnimationFrame(gPlace));
+window.gDraw=gDraw;
+if(PREVIEW?simDay()===1:(nyDate()<'2026-12-02'||!st.guided))guideOpen();
 if(PREVIEW){$('prev').classList.add('show');$('pfin').onclick=()=>{ac();finale()};const r=$('snowr'),sv=()=>$('snowv').textContent=st.snowPrev??'–';r.value=st.snowPrev??24;sv();r.oninput=()=>{st.snowPrev=+r.value;save();applySnow();drawStrip();sv()};
   $('reset').onclick=()=>{st={opened:[],found:[],stamped:[],intro:true,lang:st.lang,solved:{},pz:{},snowPrev:null};save();location.reload()}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lbm').classList.contains('show')){$('lbm').classList.remove('show');return}if($('modal').classList.contains('show')){$('mclose').click();return}if($('pp').classList.contains('show')){$('ppclose').click();return}if($('al').classList.contains('show')){$('alclose').click();return}
