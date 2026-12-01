@@ -592,10 +592,14 @@ const PREVIEW=location.hash==='#apercu';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={opened:[],found:[],stamped:null,intro:false,lang:'fr',solved:{},pz:{},snowPrev:null};
-try{const s=JSON.parse(localStorage.getItem('notre-suisse-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+/* Site en direct : aucune progression mémorisée. Les jours passés sont toujours entièrement découverts,
+   le jour du jour (heure de New York) repart de zéro à chaque ouverture. Seule la langue est gardée.
+   L'aperçu (#apercu) garde sa progression pour les tests. */
+if(PREVIEW){try{const s=JSON.parse(localStorage.getItem('notre-suisse-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}}
+else{try{const s=JSON.parse(localStorage.getItem('notre-suisse-live')||'null');if(s&&(s.lang==='fr'||s.lang==='en'))st.lang=s.lang}catch(e){}}
 if(!Array.isArray(st.stamped))st.stamped=[...st.found];   // tampon du passeport : posé dès que la fiche du lieu est fermée (avant la photo)
 const stamped=d=>st.stamped.includes(d);
-const save=()=>{try{localStorage.setItem('notre-suisse-v2',JSON.stringify(st))}catch(e){}};
+const save=()=>{try{if(PREVIEW)localStorage.setItem('notre-suisse-v2',JSON.stringify(st));else localStorage.setItem('notre-suisse-live',JSON.stringify({lang:st.lang}))}catch(e){}};
 const T={fr:{title:'Notre Suisse',msg:'Le message',pass:'Passeport',alb:'Album photo',pfound:'Photo trouvée',pmiss:'Photo à trouver',albnone:'Pas encore trouvée',back:'Retour',to2d:'Vue de dessus',to3d:'Vue en relief',
   itag:'Calendrier de l\'Avent',ih:'Pour Angie',i1:'Chaque jour jusqu\'à Noël, une porte s\'ouvre sur un endroit de Suisse où je veux t\'emmener quand tu seras là.',i2:'Chaque jour, une photo de nous se cache aussi quelque part en Suisse. Des indices et un thermomètre chaud/froid t\'aident à la trouver. Chaque lieu te donne un tampon dans ton passeport, et chaque photo une lettre du message et une place dans l\'album.',hunt:'La photo du jour se cache quelque part en Suisse.',huntk:d=>`Chasse à la photo · Jour ${d}`,huntb:'Chasse à la photo',cmpb:'Activer la boussole',tsd:d=>`${d} décembre`,tsq:'Où allons-nous ?',ago:'Y retourner',loadch:'Chargement de la Suisse',loadpl:'Chargement du lieu',fs:'Plein écran',fsx:'Quitter le plein écran',nofs:'Le plein écran n\'est pas disponible ici : ouvre la carte dans son propre onglet.',rose:'Glisse autour du cadran pour tourner, clique pour revenir au nord',rotl:'Tourner à gauche',rotr:'Tourner à droite',toHz:'Vue rasante',colday:n=>`Sa couleur se révélera le ${n} décembre.`,pics:(i,n)=>`${i} / ${n}`,more:(i,n)=>`Un autre indice (${i}/${n})`,tip:'Suis la boussole : elle montre la direction et la distance. Quand elle devient rouge, zoome tout près et cherche l\'appareil photo.',heat:['Glacial','Froid','Frais','Tiède','Chaud','Brûlant','Brûlant, zoome encore'],gauge:d=>`Photo du jour ${d}`,toward:['vers le nord','vers le nord-est',"vers l'est",'vers le sud-est','vers le sud','vers le sud-ouest',"vers l'ouest",'vers le nord-ouest'],dist:k=>k>100?'à plus de 100 km':k<1?'à moins d\'1 km':`à environ ${k} km`,go:'Ouvrir le calendrier',help:'Mode d\'emploi',gback:'Retour',gnext:'Suivant',gstart:'C\'est parti !',hwait:w=>`Indice suivant dans ${w} s`,cwait:w=>`Boussole dans ${w} s`,
   day:'Jour',again:'Revoir le lieu',overview:'Vue d\'ensemble',dirs:['au nord','au nord-est',"à l'est",'au sud-est','au sud','au sud-ouest',"à l'ouest",'au nord-ouest'],
@@ -719,6 +723,7 @@ function startHunt(d){const x=DAYS[d-1];if(!x)return;cur=x;addPol(x);if(!flying)
 const pzState=()=>{const s=st.pz[st.lang];if(Array.isArray(s)&&s.length===24)return s;return st.pz[st.lang]=Array(24).fill(null)};
 const solved=()=>!!st.solved[st.lang];
 const todayNum=()=>{if(PREVIEW&&st.snowPrev!=null)return st.snowPrev;const d=nyDate();if(d<'2026-12-01')return 0;if(d>'2026-12-31')return 99;return +d.slice(8,10)};
+if(!PREVIEW){const past=[];for(let d=1;d<Math.min(todayNum(),25);d++)past.push(d);st.opened=[...past];st.stamped=[...past];st.found=[...past];st.foundOn=Object.fromEntries(past.map(d=>[d,d]))}
 const foundOn=d=>(st.foundOn&&st.foundOn[d])??d;
 const shown=d=>todayNum()>=foundOn(d)+5;
 const tcol=d=>shown(d)?colorOf(d):'#8e9a9c';
@@ -1161,7 +1166,7 @@ fr:{
   top:{h:'Les boutons en haut',items:[['bmsg','Le message : tes lettres et la phrase à reconstituer'],['bpass','Le passeport : un tampon par lieu découvert'],['balb','L\'album : nos photos retrouvées. Clique sur une photo pour retourner à l\'endroit où elle a été prise'],['bfs','Le plein écran (conseillé !)'],['bhelp','Ce mode d\'emploi, si tu veux le relire'],['FR|EN','Changer de langue à tout moment']]},
   ctrl:{h:'Les commandes de la carte',items:[['+ −','Zoomer et dézoomer'],['2D','Vue de dessus'],['3D','Vue en relief'],['hz','Vue rasante, comme si tu étais sur place'],['CH','Revenir à la vue de toute la Suisse'],['dial','La rose des vents : glisse autour pour tourner la carte, clique pour remettre le nord en haut'],['⟲ ⟳','Tourner la carte vers la gauche ou la droite']]},
   walk:{h:'Balade-toi !',b:'<ul><li>Glisse pour te déplacer, molette ou deux doigts pour zoomer.</li><li>Pour pencher la carte : clic droit + glisser (ou deux doigts qui glissent vers le haut sur un écran tactile).</li><li>Plus tu zoomes, plus de petits dessins apparaissent. Certains monuments sont cliquables et cachent une anecdote.</li><li>Le zoom très rapproché est réservé aux lieux du calendrier.</li><li>Pour revivre un lieu déjà ouvert, clique simplement sur sa case.</li></ul>'},
-  tips:{h:'Petits conseils',b:'<ul><li>🔔 Mets le son, il y a quelques cloches de vache.</li><li>💻 Le calendrier est plus beau sur un ordinateur, en plein écran.</li><li>🔁 Reviens toujours sur le même ordinateur et le même navigateur : c\'est là que sont gardés tes tampons, tes lettres et nos photos.</li><li>❓ Ce mode d\'emploi reste disponible avec le bouton « ? » en haut.</li></ul>'},
+  tips:{h:'Petits conseils',b:'<ul><li>🔔 Mets le son, il y a quelques cloches de vache.</li><li>💻 Le calendrier est plus beau sur un ordinateur, en plein écran.</li><li>❓ Ce mode d\'emploi reste disponible avec le bouton « ? » en haut.</li></ul>'},
   end:{h:'Amuse-toi bien !',b:'<p class="gbig">Je t\'aime ❤</p>'}
 },
 en:{
@@ -1173,7 +1178,7 @@ en:{
   top:{h:'The buttons at the top',items:[['bmsg','The message: your letters and the sentence to rebuild'],['bpass','The passport: one stamp for each place you discover'],['balb','The album: the photos of us you\'ve found. Click a photo to go back to where it was taken'],['bfs','Full screen (recommended!)'],['bhelp','This guide, if you want to read it again'],['FR|EN','Switch languages at any time']]},
   ctrl:{h:'The map controls',items:[['+ −','Zoom in and out'],['2D','Top view'],['3D','3D view'],['hz','Horizon view, as if you were standing there'],['CH','Back to the view of all of Switzerland'],['dial','The compass rose: drag around it to turn the map, click it to put north back on top'],['⟲ ⟳','Turn the map left or right']]},
   walk:{h:'Wander around!',b:'<ul><li>Drag to move around, use the scroll wheel or two fingers to zoom.</li><li>To tilt the map: right-click and drag (or slide two fingers upwards on a touch screen).</li><li>The closer you zoom, the more little drawings appear. Some landmarks can be clicked and hide a fun fact.</li><li>The very close zoom is saved for the calendar places.</li><li>To relive a place you\'ve already opened, just click its door.</li></ul>'},
-  tips:{h:'A few tips',b:'<ul><li>🔔 Turn the sound on, there are a few cowbells.</li><li>💻 The calendar looks best on a computer, in full screen.</li><li>🔁 Always come back on the same computer and the same browser: that\'s where your stamps, your letters and our photos are kept.</li><li>❓ This guide is always there behind the "?" button at the top.</li></ul>'},
+  tips:{h:'A few tips',b:'<ul><li>🔔 Turn the sound on, there are a few cowbells.</li><li>💻 The calendar looks best on a computer, in full screen.</li><li>❓ This guide is always there behind the "?" button at the top.</li></ul>'},
   end:{h:'Have fun!',b:'<p class="gbig">I love you ❤</p>'}
 }};
 const GUIDE=[
@@ -1198,7 +1203,7 @@ const gIcon=k=>{
 function gDraw(){
   const S=GUIDE[gI],c=GT[st.lang][S.k],last=gI===GUIDE.length-1;
   let h=`<div class="gin">${S.art?`<div class="gart">${S.art()}</div>`:''}${c.tag?`<span class="gtag">${esc(c.tag)}</span>`:''}<h2 id="gh">${esc(c.h)}</h2>${c.b||''}`;
-  if(S.k==='lang')h+=`<div class="glang"><button data-l="fr" aria-pressed="${st.lang==='fr'}">Français<small>la phrase secrète en français</small></button><button data-l="en" aria-pressed="${st.lang==='en'}">English<small>the secret sentence in English</small></button></div><p class="gsm">Tu pourras changer à tout moment · <i>You can switch at any time</i> (FR | EN)</p>`;
+  if(S.k==='lang')h+=`<div class="glang"><button data-l="fr" aria-pressed="${st.lang==='fr'}">Français</button><button data-l="en" aria-pressed="${st.lang==='en'}">English</button></div><p class="gsm">Tu pourras changer à tout moment · <i>You can switch at any time</i> (FR | EN)</p>`;
   if(c.items)h+=`<ul class="gl">${c.items.map(([k,txt])=>`<li>${gIcon(k)}<span>${esc(txt)}</span></li>`).join('')}</ul>`;
   $('gc').innerHTML=h+'</div>';
   $('gback').textContent=t().gback;$('gback').hidden=gI===0;
@@ -1233,12 +1238,12 @@ $('gback').onclick=()=>gGo(gI-1);
 $('gx').onclick=guideClose;
 $('gdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gGo(+b.dataset.k)});
 $('gc').addEventListener('click',e=>{const b=e.target.closest('.glang button');if(!b)return;ac();st.lang=b.dataset.l;save();drawTexts();setTimeout(()=>gGo(1),220)});
-$('bhelp').onclick=guideOpen;
+$('bhelp').onclick=()=>{st.guided=true;guideOpen()};
 addEventListener('keydown',e=>{if($('guide').hidden)return;
   if(e.key==='ArrowRight')gGo(gI+1);else if(e.key==='ArrowLeft')gGo(gI-1);else if(e.key==='Escape'&&st.guided)guideClose();else return;e.preventDefault()});
 addEventListener('resize',()=>requestAnimationFrame(gPlace));
 window.gDraw=gDraw;
-if(PREVIEW?simDay()===1:(nyDate()<'2026-12-02'||!st.guided))guideOpen();
+if(PREVIEW?simDay()===1:nyDate()<'2026-12-02')guideOpen();
 if(PREVIEW){$('prev').classList.add('show');$('pfin').onclick=()=>{ac();finale()};const r=$('snowr'),sv=()=>$('snowv').textContent=st.snowPrev??'–';r.value=st.snowPrev??24;sv();r.oninput=()=>{st.snowPrev=+r.value;save();applySnow();drawStrip();sv()};
   $('reset').onclick=()=>{st={opened:[],found:[],stamped:[],intro:true,lang:st.lang,solved:{},pz:{},snowPrev:null};save();location.reload()}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lbm').classList.contains('show')){$('lbm').classList.remove('show');return}if($('modal').classList.contains('show')){$('mclose').click();return}if($('pp').classList.contains('show')){$('ppclose').click();return}if($('al').classList.contains('show')){$('alclose').click();return}
