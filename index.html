@@ -277,6 +277,7 @@ button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .acover i{width:78px;height:66px;background:#fff;padding:6px 6px 16px;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-6deg)}
 .acover i::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(160deg,#ffe8b8,#f6b26b 45%,#d52b1e)}
 .acover.open{transform:rotateY(-178deg);opacity:0}
+.acover[hidden]{display:none}
 .agrid>.acell{width:100%;box-sizing:border-box}
 .acell.aslot{background:#fff8e6;box-shadow:0 0 0 2px #f2c230,0 0 14px rgba(242,194,48,.6);animation:slotp 1.2s ease-in-out infinite}
 .acell.aslot .im{background:none;border:2px dashed #e0c47a;position:absolute;inset:4px 4px 16px;width:auto;height:auto}
@@ -1322,7 +1323,7 @@ if(PREVIEW){$('prev').classList.add('show');$('pfin').onclick=()=>{ac();finale()
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lbm').classList.contains('show')){$('lbm').classList.remove('show');return}if($('modal').classList.contains('show')){$('mclose').click();return}if($('pp').classList.contains('show')){$('ppclose').click();return}if($('al').classList.contains('show')){$('alclose').click();return}
   ['pz'].forEach(id=>$(id).classList.remove('show'));if($('card').classList.contains('show'))closeCard()}});
 /* onglet resté ouvert : nouvelle journée à New York ou nouvelle version en ligne -> on recharge la page */
-const BUILD='2026-12-08-mulet2';let stale=false;const day0=nyDate();
+const BUILD='2026-12-08-album';let stale=false;const day0=nyDate();
 const busy=()=>flying||['card','modal','pz','pp','al','lbm'].some(id=>$(id)&&$(id).classList.contains('show'))||!$('guide').hidden;
 async function checkBuild(){if(document.hidden)return;try{const r=await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)stale=true}catch(e){}}
 function maybeReload(){if(!PREVIEW&&nyDate()!==day0)stale=true;if(!stale||document.hidden||busy()||PREVIEW)return;
